@@ -1,0 +1,10 @@
+# Wokwi 冒烟场景: 上电 -> 等启动日志 -> 激励 -> 断言输出。
+# 串口文本必须与固件实际打印一致, 改固件日志要同步改这里。
+name: smoke
+version: 1
+steps:
+  - wait-serial: "boot ok"
+  # - set-control: {part-id: btn1, control: pressed, value: 1}
+  # - delay: 200ms
+  # - set-control: {part-id: btn1, control: pressed, value: 0}
+  # - wait-serial: "button pressed"

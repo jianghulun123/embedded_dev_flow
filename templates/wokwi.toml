@@ -1,0 +1,7 @@
+# Wokwi 项目配置。diagram.json 由 gen_pins.py 生成, 禁止手改。
+# PlatformIO 产物路径按 env 名改; ESP-IDF 改为 firmware = 'build/flasher_args.json'
+[wokwi]
+version = 1
+firmware = 'firmware/.pio/build/esp32-s3-devkitc-1/firmware.bin'
+elf = 'firmware/.pio/build/esp32-s3-devkitc-1/firmware.elf'
+diagram = 'sim/diagram.json'

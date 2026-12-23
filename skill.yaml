@@ -1,0 +1,5 @@
+name: "embedded_dev_flow"
+title: "Embedded Full-Flow Development (Schematic to PCB)"
+description: "Agent-driven embedded development full flow on native Windows/macOS/Ubuntu: SKiDL circuit-as-code schematic, KiCad ERC/DRC and Gerber output, PlatformIO/ESP-IDF firmware build, Wokwi CLI simulation tests, ngspice analog checks, FreeRouting autorouting, LCSC/JLCPCB parts via easyeda2kicad. Single source of truth generates pins.h and Wokwi diagram.json; every stage has a machine-checkable gate; toolchain check auto-degrades claims when tools are missing. Use for 嵌入式全流程, 原理图编写, PCB绘制, SKiDL, KiCad脚本, Wokwi仿真测试, 自动布线, FreeRouting, 打样文件生成, or designing an ESP32/STM32 board end to end with an agent."
+category: "Work and knowledge"
+include_in_prompt: true

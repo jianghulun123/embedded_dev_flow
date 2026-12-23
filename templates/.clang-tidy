@@ -1,0 +1,19 @@
+# 嵌入式 C/C++ 静态检查基线。用法: clang-tidy -p build src/*.c
+# (build 目录需有 compile_commands.json: CMake 加 -DCMAKE_EXPORT_COMPILE_COMMANDS=ON,
+#  PlatformIO 用 pio check 代替, 它自带 cppcheck+clangtidy 配置入口)
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  performance-*,
+  portability-*,
+  readability-braces-around-statements,
+  readability-misleading-indentation,
+  -misc-include-cleaner,
+  -readability-magic-numbers
+WarningsAsErrors: '*'
+# 厂商 HAL/CMSIS 头文件不查, 只查自己的代码
+HeaderFilterRegex: '.*/(src|include|app)/.*'
+FormatStyle: file

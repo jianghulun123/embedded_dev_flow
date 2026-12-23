@@ -1,0 +1,33 @@
+[package]
+name = "embedded-flow-tools"
+version = "0.1.0"
+edition = "2021"
+description = "embedded_dev_flow skill 的跨平台工具: 工具链自检 / pinmap 生成器 / 门禁执行器。零外部依赖, 单二进制分发。"
+
+# 零依赖是刻意的: cargo build --offline 在任何平台可复现,
+# 不依赖 crates.io 可达性, 也不在目标机上伺候 Python 环境。
+[dependencies]
+
+[[bin]]
+name = "check-toolchain"
+path = "src/bin/check_toolchain.rs"
+
+[[bin]]
+name = "gen-pins"
+path = "src/bin/gen_pins.rs"
+
+[[bin]]
+name = "pipeline"
+path = "src/bin/pipeline.rs"
+
+[[bin]]
+name = "flow-check"
+path = "src/bin/flow_check.rs"
+
+[profile.release]
+opt-level = 3
+strip = true
+
+[[bin]]
+name = "eflow"
+path = "src/bin/eflow.rs"

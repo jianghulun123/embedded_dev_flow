@@ -1,0 +1,36 @@
+# 复制到项目 .github/workflows/flow.yml。工具版本锁定, 升级后重跑全部门禁。
+name: embedded-flow
+on: [push, pull_request]
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build skill tools (Rust, zero-dep)
+        run: |
+          # tools/ 为 embedded_dev_flow skill 的 tools 目录副本或子模块
+          cargo build --release --offline --manifest-path tools/Cargo.toml
+          echo "$PWD/tools/target/release" >> "$GITHUB_PATH"
+      - name: Toolchain check
+        run: check-toolchain
+      - name: Pinmap + ERC waivers
+        run: |
+          gen-pins pinmap.json --check
+          flow-check waivers --waivers waivers.md circuit.py
+      - name: Static analysis + host tests
+        run: |
+          pipx install platformio
+          pio check -d firmware
+          # ceedling test:all   # 有主机测试时启用
+      - name: Firmware build + memory budget
+        run: |
+          pio run -d firmware
+          # arm-none-eabi-size firmware.elf > size.txt
+          # flow-check mem size.txt --flash-kb 8192 --ram-kb 512
+      - name: BOM + DFM
+        run: |
+          flow-check bom pcb/fab/bom.csv
+          flow-check dfm pcb/board.kicad_pcb
+      # KiCad ERC/DRC 与 Wokwi 场景需对应工具/token, 按项目启用:
+      # - uses: docker://kicad/kicad:10.0  (kicad-cli sch erc / pcb drc)
+      # - wokwi-cli . --scenario sim/scenarios/smoke.yaml (secret: WOKWI_CLI_TOKEN)

@@ -1,0 +1,156 @@
+{
+  "gates": [
+    {
+      "cmd": [
+        "check-toolchain"
+      ],
+      "id": "G0-toolchain",
+      "required": true
+    },
+    {
+      "cmd": [
+        "gen-pins",
+        "pinmap.json",
+        "--check"
+      ],
+      "id": "G1-pinmap",
+      "required": true
+    },
+    {
+      "cmd": [
+        "kicad-cli",
+        "sch",
+        "erc",
+        "--exit-code-violations",
+        "pcb/board.kicad_sch"
+      ],
+      "id": "G1-erc",
+      "required": true
+    },
+    {
+      "id": "G1-waivers",
+      "cmd": [
+        "flow-check",
+        "waivers",
+        "--waivers",
+        "waivers.md",
+        "circuit.py"
+      ],
+      "required": true
+    },
+    {
+      "id": "G1-lceda-netlist",
+      "cmd": [
+        "flow-check",
+        "netlist",
+        "pcb/board.net",
+        "pinmap.json"
+      ],
+      "required": false
+    },
+    {
+      "id": "G1-intent",
+      "cmd": [
+        "flow-check",
+        "intent",
+        "pcb/board.net",
+        "intent.csv"
+      ],
+      "required": false
+    },
+    {
+      "cmd": [
+        "ngspice",
+        "-b",
+        "-o",
+        "sim/spice/power.log",
+        "sim/spice/power.cir"
+      ],
+      "id": "G2-ngspice",
+      "required": false
+    },
+    {
+      "cmd": [
+        "pio",
+        "run",
+        "-d",
+        "firmware"
+      ],
+      "id": "G3-build",
+      "required": true
+    },
+    {
+      "id": "G3-static",
+      "cmd": [
+        "pio",
+        "check",
+        "-d",
+        "firmware"
+      ],
+      "required": true
+    },
+    {
+      "id": "G3-host-test",
+      "cmd": [
+        "ceedling",
+        "test:all"
+      ],
+      "required": false
+    },
+    {
+      "id": "G3-mem",
+      "cmd": [
+        "flow-check",
+        "mem",
+        "firmware/size.txt",
+        "--flash-kb",
+        "8192",
+        "--ram-kb",
+        "512"
+      ],
+      "required": true
+    },
+    {
+      "cmd": [
+        "wokwi-cli",
+        ".",
+        "--scenario",
+        "sim/scenarios/smoke.yaml",
+        "--timeout",
+        "30000"
+      ],
+      "id": "G4-wokwi",
+      "required": true
+    },
+    {
+      "cmd": [
+        "kicad-cli",
+        "pcb",
+        "drc",
+        "--schematic-parity",
+        "--exit-code-violations",
+        "pcb/board.kicad_pcb"
+      ],
+      "id": "G5-drc",
+      "required": true
+    },
+    {
+      "id": "G6-bom",
+      "cmd": [
+        "flow-check",
+        "bom",
+        "pcb/fab/bom.csv"
+      ],
+      "required": true
+    },
+    {
+      "id": "G6-dfm",
+      "cmd": [
+        "flow-check",
+        "dfm",
+        "pcb/board.kicad_pcb"
+      ],
+      "required": true
+    }
+  ]
+}
